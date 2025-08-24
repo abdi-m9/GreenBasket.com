@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products - Green Basket | Fresh Fruits & Vegetables</title>
+    <meta name="description" content="Browse our wide selection of fresh fruits, vegetables, and dairy products. Order online via WhatsApp for quick delivery.">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav">
+            <div class="nav-container">
+                <div class="nav-brand">
+                    <h1>Green Basket</h1>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="products.html" class="nav-link active">Products</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact</a></li>
+                </ul>
+                
+                <!-- Mobile Menu Button -->
+                <button class="nav-toggle" aria-label="Toggle navigation">
+                    <span class="hamburger"></span>
+                    <span class="hamburger"></span>
+                    <span class="hamburger"></span>
+                </button>
+            </div>
+            
+            <!-- Mobile Navigation -->
+            <div class="nav-mobile">
+                <ul class="nav-mobile-menu">
+                    <li><a href="index.html" class="nav-mobile-link">Home</a></li>
+                    <li><a href="products.html" class="nav-mobile-link">Products</a></li>
+                    <li><a href="contact.html" class="nav-mobile-link">Contact</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Products Hero -->
+    <section class="products-hero">
+        <div class="container">
+            <h1 class="products-title">Our Fresh Products</h1>
+            <p class="products-description">Discover our wide selection of farm-fresh fruits, vegetables, and dairy products. All sourced from local farms and delivered fresh to your door.</p>
+        </div>
+    </section>
+
+    <!-- Products Controls -->
+    <section class="products-controls">
+        <div class="container">
+            <div class="controls-wrapper">
+                <!-- Search Bar -->
+                <div class="search-container">
+                    <input type="text" id="searchInput" placeholder="Search products..." class="search-input">
+                    <button class="search-btn" onclick="searchProducts(document.getElementById('searchInput').value)">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <path d="m21 21-4.35-4.35"></path>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Filter Buttons -->
+                <div class="filter-buttons">
+                    <button class="filter-btn active" onclick="filterProducts('all')">All Products</button>
+                    <button class="filter-btn" onclick="filterProducts('fruits')">Fruits</button>
+                    <button class="filter-btn" onclick="filterProducts('vegetables')">Vegetables</button>
+                    <button class="filter-btn" onclick="filterProducts('dairy')">Dairy</button>
+                </div>
+
+                <!-- Sort Dropdown -->
+                <div class="sort-container">
+                    <select id="sortSelect" class="sort-select" onchange="sortProducts(this.value)">
+                        <option value="name">Sort by Name</option>
+                        <option value="price">Sort by Price</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Grid -->
+    <section class="products-section">
+        <div class="container">
+            <div class="products-grid" id="productsGrid">
+                <!-- Fruits -->
+                <div class="product-card" data-category="fruits">
+                    <img src="image-1.jpg" alt="Fresh Strawberries" loading="lazy">
+                    <h3>Fresh Strawberries</h3>
+                    <p class="product-description">Sweet, juicy strawberries perfect for snacking or desserts.</p>
+                    <p class="price">$4.99/lb</p>
+                    <button class="btn btn-primary btn-small" onclick="orderViaWhatsApp('I would like to order Fresh Strawberries - $4.99/lb')">Order via WhatsApp</button>
+                </div>
+
+                <div class="product-card" data-category="fruits">
+                    <img src="images1.jpg" alt="Ripe Bananas" loading="lazy">
+                    <h3>Ripe Bananas</h3>
+                    <p class="product-description">Perfectly ripe bananas, great for smoothies and snacks.</p>
+                    <p class="price">$2.49/bunch</p>
+                    <button class="btn btn-primary btn-small" onclick="orderViaWhatsApp('I would like to order Ripe Bananas - $2.49/bunch')">Order via WhatsApp</button>
+                </div>
+
+                <div class="product-card" data-category="fruits">
+                    <img src="images2.jpeg" alt="Fresh Grapes" loading="lazy">
+                    <h3>Fresh Grapes</h3>
+                    <p class="product-description">Crisp, sweet grapes bursting with natural flavor.</p>
+                    <p class="price">$3.99/lb</p>
+                    <button class="btn btn-primary btn-small" onclick="orderViaWhatsApp('I would like to order Fresh Grapes - $3.99/lb')">Order via WhatsApp</button>
+                </div>
+
+                <div class="product-card" data-category="fruits">
+                    <img src="image-3.jpg" alt="Ripe Mangoes" loading="lazy">
+                    <h3>Ripe Mangoes</h3>
+                    <p class="product-description">Tropical mangoes with sweet, creamy flesh.</p>
+                    <p class="price">$2.99/each</p>
+                    <button class="btn btn-primary btn-small" onclick="orderViaWhatsApp('I would like to order Ripe Mangoes - $2.99/each')">Order via WhatsApp</button>
+                </div>
+
+                <div class="product-card" data-category="fruits">
+                    <img src="images3.jpg" alt="Fresh Apples" loading="lazy">
+                    <h3>Fresh Apples</h3>
+                    <p class="product-description">Crisp, juicy apples perfect for any time of day.</p>
+                    <p class="price">$3.49/lb</p>
+                    <button class="btn btn-primary btn-small" onclick="orderViaWhatsApp('I would like to order Fresh Apples - $3.49/lb')">Order via WhatsApp</button>
+                </div>
+
+                <div class="product-card" data-category="fruits">
+                    <img src="images4.jpg" alt="Fresh Oranges" loading="lazy">
+                    <h3>Fresh Oranges</h3>
+                    <p class="product-description">Vitamin C packed oranges, perfect for juice or snacking.</p>
+                    <p class="price">$2.99/lb</p>
+                    <button class="btn btn-primary btn-small" onclick="orderViaWhatsApp('I would like to order Fresh Oranges - $2.99/lb')">Order via WhatsApp</button>
+                </div>
+
+                <!-- Vegetables -->
+                <div class="product-card" data-category="vegetables">
+                    <img src="image-2.webp" alt="Organic Spinach" loading="lazy">
+                    <h3>Organic Spinach</h3>
+                    <p class="product-description">Fresh, nutrient-rich spinach leaves perfect for salads.</p>
+                    <p class="price">$3.49/bunch</p>
+                    <button class="btn btn-primary btn-small" onclick="orderViaWhatsApp('I would like to order Organic Spinach - $3.49/bunch')">Order via WhatsApp</button>
+                </div>
+
+                <div class="product-card" data-category="vegetables">
+                    <img src="images5.jpg" alt="Fresh Broccoli" loading="lazy">
+                    <h3>Fresh Broccoli</h3>
+                    <p class="product-description">Crisp broccoli crowns packed with vitamins and minerals.</p>
+                    <p class="price">$2.99/head</p>
+                    <button class="btn btn-primary btn-small" onclick="orderViaWhatsApp('I would like to order Fresh Broccoli - $2.99/head')">Order via WhatsApp</button>
+                </div>
+
+                <div class="product-card" data-category="vegetables">
+                    <img src="images6.jpg" alt="Bell Peppers" loading="lazy">
+                    <h3>Bell Peppers</h3>
+                    <p class="product-description">Colorful mix of red, yellow, and green bell peppers.</p>
+                    <p class="price">$4.49/lb</p>
+                    <button class="btn btn-primary btn-small" onclick="orderViaWhatsApp('I would like to order Bell Peppers - $4.49/lb')">Order via WhatsApp</button>
+                </div>
+
+                <div class="product-card" data-category="vegetables">
+                    <img src="images7.webp" alt="Fresh Lettuce" loading="lazy">
+                    <h3>Fresh Lettuce</h3>
+                    <p class="product-description">Crisp lettuce heads perfect for salads and sandwiches.</p>
+                    <p class="price">$2.49/head</p>
+                    <button class="btn btn-primary btn-small" onclick="orderViaWhatsApp('I would like to order Fresh Lettuce - $2.49/head')">Order via WhatsApp</button>
+                </div>
+
+                <div class="product-card" data-category="vegetables">
+                    <img src="images8.png" alt="Fresh Tomatoes" loading="lazy">
+                    <h3>Fresh Tomatoes</h3>
+                    <p class="product-description">Vine-ripened tomatoes bursting with flavor.</p>
+                    <p class="price">$3.99/lb</p>
+                    <button class="btn btn-primary btn-small" onclick="orderViaWhatsApp('I would like to order Fresh Tomatoes - $3.99/lb')">Order via WhatsApp</button>
+                </div>
+
+                <div class="product-card" data-category="vegetables">
+                    <img src="images9.jpg" alt="Fresh Carrots" loading="lazy">
+                    <h3>Fresh Carrots</h3>
+                    <p class="product-description">Sweet, crunchy carrots perfect for cooking or snacking.</p>
+                    <p class="price">$2.79/lb</p>
+                    <button class="btn btn-primary btn-small" onclick="orderViaWhatsApp('I would like to order Fresh Carrots - $2.79/lb')">Order via WhatsApp</button>
+                </div>
+
+                <!-- Dairy -->
+                <div class="product-card" data-category="dairy">
+                    <img src="image-4.webp" alt="Fresh Milk" loading="lazy">
+                    <h3>Fresh Milk</h3>
+                    <p class="product-description">Farm-fresh whole milk from local dairy farms.</p>
+                    <p class="price">$3.99/gallon</p>
+                    <button class="btn btn-primary btn-small" onclick="orderViaWhatsApp('I would like to order Fresh Milk - $3.99/gallon')">Order via WhatsApp</button>
+                </div>
+
+                <div class="product-card" data-category="dairy">
+                    <img src="images10.jpg" alt="Organic Yogurt" loading="lazy">
+                    <h3>Organic Yogurt</h3>
+                    <p class="product-description">Creamy organic yogurt with live active cultures.</p>
+                    <p class="price">$4.49/container</p>
+                    <button class="btn btn-primary btn-small" onclick="orderViaWhatsApp('I would like to order Organic Yogurt - $4.49/container')">Order via WhatsApp</button>
+                </div>
+
+                <div class="product-card" data-category="dairy">
+                    <img src="images11.jpg" alt="Fresh Cheese" loading="lazy">
+                    <h3>Fresh Cheese</h3>
+                    <p class="product-description">Artisanal cheese made from the finest local milk.</p>
+                    <p class="price">$6.99/block</p>
+                    <button class="btn btn-primary btn-small" onclick="orderViaWhatsApp('I would like to order Fresh Cheese - $6.99/block')">Order via WhatsApp</button>
+                </div>
+
+                <div class="product-card" data-category="dairy">
+                    <img src="images12.jpeg" alt="Farm Fresh Eggs" loading="lazy">
+                    <h3>Farm Fresh Eggs</h3>
+                    <p class="product-description">Free-range eggs from happy, healthy chickens.</p>
+                    <p class="price">$4.99/dozen</p>
+                    <button class="btn btn-primary btn-small" onclick="orderViaWhatsApp('I would like to order Farm Fresh Eggs - $4.99/dozen')">Order via WhatsApp</button>
+                </div>
+
+                <div class="product-card" data-category="dairy">
+                    <img src="images13.webp" alt="Fresh Butter" loading="lazy">
+                    <h3>Fresh Butter</h3>
+                    <p class="product-description">Creamy, rich butter made from premium cream.</p>
+                    <p class="price">$5.49/lb</p>
+                    <button class="btn btn-primary btn-small" onclick="orderViaWhatsApp('I would like to order Fresh Butter - $5.49/lb')">Order via WhatsApp</button>
+                </div>
+            </div>
+
+            <!-- No Results Message -->
+            <div id="noResults" class="no-results" style="display: none;">
+                <h3>No products found</h3>
+                <p>Try adjusting your search or filter criteria.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Green Basket</h3>
+                    <p>Your trusted source for fresh fruits, vegetables, and dairy products.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <p>📞 +1 (555) 123-4567</p>
+                    <p>📧 info@greenbasket.com</p>
+                    <p>📍 123 Fresh Market St, City, State 12345</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Green Basket. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <div class="whatsapp-float">
+        <button class="whatsapp-btn" onclick="orderViaWhatsApp('Hello! I would like to know more about your products.')" aria-label="Contact us on WhatsApp">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.465 3.516"/>
+            </svg>
+        </button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
